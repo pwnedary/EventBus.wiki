@@ -31,19 +31,12 @@ else if (event instanceof Event.Key) { ... }
 ## Event
 > An object thrown around the different handler instances.
 
-An `Event` passed to an `Handler` symbolizes some action occurred. There are a number of events already defined in *Event.java*:
-* `Tick` - Signals the game logic to update
-* `Draw` - Signals the game canvas to redraw
-* `Key` - Change to the *keyboard's* state
-* `Mouse` - Change to the *mouse's* *state
-* `Create` - Marks the start of the initialization phase
-* `Dispose` - "*Exiting the game; time to cleanup*"
-* `Resize` - When the canvas's boundaries's been changed
+An `Event` passed to an `Handler` symbolizes some action occurred.
 
-**Creation of your own custom events** is allowed, but require knowledge of the methods defined in `Event` (though most of them are implemented by `EventImpl`; for convenience).
-* `Event.cancel()` - Events come pre-packaged with the ability to cancel themselves. This'll stop any more handlers from receiving the `Event` (excluding the ones which already had received it) (useful when using [Groups](#group)).
-* `Event.cancelled()` - Queries whether this `Event` is cancelled. As simple as it sounds!
-* `Event.source()` - Returns the object believed to have caused this `Event`. Or throws `UnsupportedOperationException`...
+**Creation of your own custom events** is easy, but require knowledge of the methods defined in `Event` (though most are implemented by `EventImpl` for convenience).
+* `Event.cancel()` - Events come pre-packaged with the ability to cancel themselves. This'll stop the next handler(s) from receiving the `Event` (excluding the ones which already had received it) (useful when using [Groups](#group)).
+* `Event.cancelled()` - Queries whether this `Event` is cancelled.
+* `Event.source()` - Returns the object believed to be the cause of this `Event`, or throws an `UnsupportedOperationException`.
 
 ## Group<a name="group"></a>
 Like if this wasn't powerful enough, there's also handler `Group`s. Most of the time they integrate with handlers seamlessly. See them as a **tree-structure** of `Handler`s, as that is what it essentially is. They implement `Handler` themselves, allowing you to put `Group`s in `Group`s. Their implementation of `Handler#handle(Event)` iterates downwards, calling **handle(Event)** on all its children.
