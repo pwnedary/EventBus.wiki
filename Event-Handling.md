@@ -14,10 +14,11 @@ public boolean handle(Event event) {
 	return true;
 }
 ```
+The rule reads:
 
 > "Return whether you're subscribed to `event`",
 
-the rule reads; this for ease of optimization. ("Subscribed", here, only refers to the term many other *EventBuses* use.)
+ this for ease of optimization. ("Subscribed", here, only refers to the term many other *EventBuses* use.)
 
 ### Chaining of Events
 Nothing major but worth noting: multiple `Event`s may be handled in the same `Handler`, most preferably via the following approach:
